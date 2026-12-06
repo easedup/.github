@@ -1,0 +1,80 @@
+name: Request a source
+description: Ask us to add a curriculum, framework or other education resource as a connector.
+title: "[Source request]: "
+labels: ["new-source", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        We can only republish content whose licence allows it, or where the owner has given written
+        permission. Telling us what you know about the licence speeds things up a lot.
+  - type: input
+    id: name
+    attributes:
+      label: Source name
+      placeholder: e.g. SCSA Western Australian Curriculum
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Official website
+      placeholder: https://
+    validations:
+      required: true
+  - type: dropdown
+    id: jurisdiction
+    attributes:
+      label: Jurisdiction
+      options:
+        - National (Australia)
+        - ACT
+        - NSW
+        - NT
+        - QLD
+        - SA
+        - TAS
+        - VIC
+        - WA
+        - International
+    validations:
+      required: true
+  - type: dropdown
+    id: licence
+    attributes:
+      label: What licence is the content under, if you know?
+      options:
+        - CC BY
+        - CC BY-NC or another non-commercial licence
+        - All rights reserved / copyright
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: licence-link
+    attributes:
+      label: Link to the copyright or licence page
+      placeholder: https://
+  - type: textarea
+    id: why
+    attributes:
+      label: How would you use it?
+      description: Which teaching tasks would this help with, and who would benefit?
+    validations:
+      required: true
+  - type: dropdown
+    id: icip
+    attributes:
+      label: Does the source include Aboriginal or Torres Strait Islander cultural material?
+      description: For example language, stories or cultural knowledge. We handle this with extra care.
+      options:
+        - "No"
+        - "Yes"
+        - Not sure
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Before you submit
+      options:
+        - label: I agree to follow the [Code of Conduct](https://github.com/easedup/.github/blob/main/CODE_OF_CONDUCT.md).
+          required: true

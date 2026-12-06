@@ -1,0 +1,73 @@
+name: Takedown request
+description: You own (or represent the owner of) content EasedUP republishes and want it removed or changed.
+title: "[Takedown]: "
+labels: ["takedown", "priority"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        We take these requests seriously. We will **acknowledge your request within 2 business days**
+        and **disable the content within 5 business days** while we assess it.
+
+        **This form is public.** If you'd rather not post details publicly, use our private contact
+        form at https://easedup.com/contact with "Takedown" in the subject instead.
+  - type: input
+    id: requester
+    attributes:
+      label: Organisation or rights holder
+      description: Who owns the content? Please don't post personal phone numbers or addresses.
+      placeholder: e.g. Example Curriculum Authority
+    validations:
+      required: true
+  - type: dropdown
+    id: relationship
+    attributes:
+      label: Your relationship to the content
+      options:
+        - I am the copyright owner
+        - I am authorised to act for the copyright owner
+        - I represent a community whose cultural material is included (ICIP)
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: content
+    attributes:
+      label: Which content?
+      description: List the EasedUP URLs, connector names, curriculum codes or skill names. One per line.
+      placeholder: |
+        https://example.easedup.com/...
+        example connector (https://example.easedup.com/mcp)
+    validations:
+      required: true
+  - type: textarea
+    id: original
+    attributes:
+      label: Where is the original?
+      description: Link to the official source of the content, if it's published.
+  - type: dropdown
+    id: action
+    attributes:
+      label: What would you like us to do?
+      options:
+        - Remove the content entirely
+        - Replace it with a link to the official source
+        - Correct or update the attribution
+        - Restrict it to non-commercial use
+        - Something else (explain below)
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: Reason
+      description: Briefly explain the concern, e.g. licence terms, accuracy, or cultural protocols.
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Declaration
+      options:
+        - label: The information in this request is accurate, and I own or am authorised to act for the owner of this content.
+          required: true

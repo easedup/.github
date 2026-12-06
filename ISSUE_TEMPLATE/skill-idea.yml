@@ -1,0 +1,89 @@
+name: Suggest a skill
+description: Tell us about a teaching task you'd like your AI tool to help with.
+title: "[Skill idea]: "
+labels: ["skill-idea", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for suggesting a skill! You don't need any technical knowledge to fill this in.
+
+        **Please don't include any student information** (names, results, health or welfare details).
+  - type: textarea
+    id: task
+    attributes:
+      label: What task should the skill help with?
+      description: Describe the job in plain words, as you'd explain it to a colleague.
+      placeholder: e.g. Turn my unit plan into a one-page overview I can send to families.
+    validations:
+      required: true
+  - type: dropdown
+    id: role
+    attributes:
+      label: Who would use it?
+      multiple: true
+      options:
+        - Classroom teacher
+        - Curriculum or learning area leader
+        - Learning support / inclusion
+        - School leader
+        - Relief / casual teacher
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Year levels
+      multiple: true
+      options:
+        - Foundation / Prep
+        - Years 1–2
+        - Years 3–4
+        - Years 5–6
+        - Years 7–8
+        - Years 9–10
+        - Years 11–12
+        - All / not year-specific
+  - type: input
+    id: curriculum
+    attributes:
+      label: Curriculum or framework
+      description: Which curriculum should it follow, if any?
+      placeholder: e.g. Australian Curriculum v9, NSW syllabus, QCAA, Victorian Curriculum
+  - type: textarea
+    id: good-output
+    attributes:
+      label: What would a great result look like?
+      description: Paste or describe an example of the output you'd want. Remove any personal information.
+  - type: dropdown
+    id: student-data
+    attributes:
+      label: Would using this skill involve student work or information?
+      description: This helps us add the right privacy guidance to the skill.
+      options:
+        - "No"
+        - "Yes"
+        - Not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: ai-tool
+    attributes:
+      label: Which AI tool do you use?
+      multiple: true
+      options:
+        - Claude
+        - ChatGPT
+        - Microsoft Copilot
+        - Gemini
+        - Other
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Before you submit
+      options:
+        - label: I have not included any student or personal information.
+          required: true
+        - label: I agree to follow the [Code of Conduct](https://github.com/easedup/.github/blob/main/CODE_OF_CONDUCT.md).
+          required: true

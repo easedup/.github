@@ -1,0 +1,71 @@
+name: Report a curriculum error
+description: Something in an EasedUP connector or skill is wrong, missing or out of date.
+title: "[Content error]: "
+labels: ["content-error", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping keep EasedUP accurate. Please link to the official source if you can, so
+        we can check against it.
+  - type: dropdown
+    id: source
+    attributes:
+      label: Which source is affected?
+      options:
+        - Australian Curriculum v9 (ACARA)
+        - QCAA (Queensland)
+        - Digital Technologies Hub
+        - AITSL Professional Standards
+        - NESA (NSW)
+        - VCAA (Victoria)
+        - Literacy and Numeracy Learning Progressions
+        - Scootle
+        - Common Core (US)
+        - National Curriculum (England)
+        - A skill, not a curriculum source
+        - Other / not sure
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: Where did you see it?
+      description: A page URL, curriculum code, or skill name.
+      placeholder: e.g. AC9S7U01, https://acv9.easedup.com/..., lesson-planner skill
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong?
+      description: Copy the text that's wrong, or describe what's missing.
+    validations:
+      required: true
+  - type: textarea
+    id: correct
+    attributes:
+      label: What should it say?
+      description: Include a link to the official source if you have one.
+    validations:
+      required: true
+  - type: dropdown
+    id: ai-tool
+    attributes:
+      label: Did you see this through an AI tool?
+      options:
+        - "No, on the EasedUP website"
+        - Claude
+        - ChatGPT
+        - Microsoft Copilot
+        - Gemini
+        - Other
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Before you submit
+      options:
+        - label: I have not included any student or personal information.
+          required: true
+        - label: I agree to follow the [Code of Conduct](https://github.com/easedup/.github/blob/main/CODE_OF_CONDUCT.md).
+          required: true
